@@ -107,7 +107,10 @@
       submitButton.classList.add('loading');
     }
     if (submitLabel) submitLabel.textContent = 'Talebiniz gönderiliyor…';
-    if (help) help.textContent = 'Bilgileriniz güvenli bağlantı üzerinden kaydediliyor. Lütfen sayfayı kapatmayın.';
+    if (help) {
+      help.hidden = false;
+      help.textContent = 'Bilgileriniz güvenli bağlantı üzerinden kaydediliyor. Lütfen sayfayı kapatmayın.';
+    }
     if (photoWhatsAppLink) photoWhatsAppLink.hidden = true;
 
     try {
@@ -159,7 +162,7 @@
       if (mapLink) mapLink.hidden = true;
       if (locationStatus) locationStatus.textContent = 'İsteğe bağlı · Konum paylaşmak zorunda değilsiniz.';
       showMessage(`Talebiniz başarıyla kaydedildi. Talep numaranız: ${reference}. WhatsApp açılıyor; hazır mesajı kontrol edip Gönder'e basabilirsiniz.`, 'success');
-      if (help) help.textContent = 'Talebiniz kaydedildi. WhatsApp açılıyor; mesajı ve bilgilerinizi kontrol edip Gönder düğmesine basın.';
+      if (help) help.hidden = true;
 
       // Aynı sekmede yönlendir: popup engelleyicilere takılmaz.
       // Kayıt D1'e başarıyla yazıldıktan sonra çalışır; mesaj kullanıcı tarafından gönderilmelidir.
@@ -168,7 +171,10 @@
       }, 650);
     } catch (error) {
       showMessage(error.message || 'Bir sorun oluştu. Telefonla veya WhatsApp üzerinden ulaşabilirsiniz.', 'error');
-      if (help) help.textContent = 'Talep kaydedilemedi. Bilgilerinizi kontrol edip tekrar deneyin veya doğrudan arayın.';
+      if (help) {
+        help.hidden = false;
+        help.textContent = 'Talep kaydedilemedi. Bilgilerinizi kontrol edip tekrar deneyin veya doğrudan arayın.';
+      }
     } finally {
       if (submitButton) {
         submitButton.disabled = false;

@@ -33,7 +33,7 @@
       `Talep numarası: ${item.reference || ''}`,
       `Ad Soyad: ${item.name || ''}`,
       `Hizmet: ${item.service || ''}`,
-      `Adres: Hatay / ${item.district || ''} / ${item.neighborhood || ''} / ${item.address || ''}`,
+      `Adres: ${formatAddress(item)}`,
       `Açıklama: ${item.details || ''}`
     ].join('\n');
 
@@ -83,7 +83,7 @@
         <p>
           <b>Telefon:</b> <a href="tel:${escapeHtml(item.phone)}">${escapeHtml(item.phone)}</a><br>
           <b>Hizmet:</b> ${escapeHtml(item.service)}<br>
-          <b>Adres:</b> Hatay / ${escapeHtml(formatAddress(item))}
+          <b>Adres:</b> ${escapeHtml(formatAddress(item))}
           ${item.details && item.details !== 'Ek açıklama girilmedi.' ? `<br><b>Açıklama:</b> ${escapeHtml(item.details)}` : ''}
         </p>
         ${item.latitude !== null && item.longitude !== null
