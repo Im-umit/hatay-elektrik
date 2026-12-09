@@ -65,8 +65,15 @@
   <header class="site-header">
     <div class="container nav-wrap">
       <a class="brand" href="#home" aria-label="Hatay Elektrik ana sayfa">
-        <svg class="brand-mark" viewBox="0 0 48 56" aria-hidden="true"><path d="M27 2 5 31h15l-4 23 27-34H27l7-18Z"/></svg>
-        <span class="brand-name">HATAY<small>ELEKTRİK</small></span>
+  <picture>
+    <source
+      srcset="/yataykoyulogo.png"
+      media="(prefers-color-scheme: dark)">
+    <img
+      src="/yataylogo.png"
+      alt="Hatay Elektrik"
+      class="brand-logo">
+  </picture>
       </a>
       <p class="brand-tag">Elektrik · Su · Uydu · İnternet · Teknik Servis</p>
       <button class="theme-toggle" id="theme-toggle" type="button"
