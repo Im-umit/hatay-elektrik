@@ -54,8 +54,14 @@ export async function onRequestPost({ request, env }) {
     }
 
     const now = Date.now();
-    const startedAt = Number(form.get('formStartedAt') || 0);
-    if (startedAt && (!Number.isFinite(startedAt) || now - startedAt < 1500 || now - startedAt > 12 * 60 * 60 * 1000)) {
+    const startedAtValue = form.get('formStartedAt');
+    const startedAt = Number(startedAtValue);
+    if (
+      typeof startedAtValue !== 'string' || !startedAtValue.trim()
+      || !Number.isFinite(startedAt) || startedAt <= 0
+      || now - startedAt < 1500
+      || now - startedAt > 12 * 60 * 60 * 1000
+    ) {
       return json({ error: 'Lütfen formu kontrol edip tekrar gönderin.' }, 400);
     }
 

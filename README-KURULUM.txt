@@ -46,7 +46,7 @@ TEST SIRASI
 7. KVKK ve gizlilik metinleri gerçek veri işleme/aktarım süreçleriyle uyumlu mu?
 
 ADMIN PANELİ
-- URL: https://hatay-elektrik.pages.dev/admin.html
+- URL: https://hatayelektrik.bid/admin.html
 - Yönetici parolası Cloudflare ADMIN_PASSWORD Secret değişkenidir.
 - Oturum 8 saat geçerlidir; HttpOnly, Secure ve SameSite=Strict cookie kullanılır.
 - Panel son 200 talebi listeler. Durumlar: Yeni, İletişime geçildi, Tamamlandı, İptal edildi.

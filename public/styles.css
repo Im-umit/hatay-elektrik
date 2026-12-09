@@ -296,3 +296,17 @@ button:disabled,.btn:disabled{opacity:.58;cursor:not-allowed;transform:none}
     height: auto;
     object-fit: contain;
 }
+
+
+/* Shared Hatay Elektrik responsive logos */
+.site-logo {
+  display: block;
+  width: 190px;
+  max-width: min(43vw, 190px);
+  height: auto;
+  object-fit: contain;
+}
+.footer-logo {
+  width: 205px;
+  max-width: 100%;
+}

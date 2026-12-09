@@ -36,6 +36,17 @@
     }
   }
 
+  function updateLogos(activeTheme) {
+    document.querySelectorAll('img[data-logo-light][data-logo-dark]').forEach((image) => {
+      const nextSource = activeTheme === 'dark'
+        ? image.dataset.logoDark
+        : image.dataset.logoLight;
+      if (nextSource && image.getAttribute('src') !== nextSource) {
+        image.setAttribute('src', nextSource);
+      }
+    });
+  }
+
   function updateButton(activeTheme) {
     const button = document.getElementById('theme-toggle');
     if (!button) return;
@@ -59,6 +70,7 @@
   function applyTheme() {
     const activeTheme = getActiveTheme();
     root.setAttribute('data-theme', activeTheme);
+    updateLogos(activeTheme);
 
     if (themeMeta) {
       themeMeta.setAttribute(
@@ -74,6 +86,9 @@
   applyTheme();
 
   function initialiseThemeButton() {
+    // Head içinden çalışan ilk tema uygulamasında body henüz oluşmamış olabilir.
+    // DOM hazır olduğunda logoyu da mevcut temaya göre eşitle.
+    updateLogos(getActiveTheme());
     const button = document.getElementById('theme-toggle');
     if (!button) return;
 

@@ -522,3 +522,33 @@ html[data-theme="dark"] textarea:focus-visible {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Legal pages and admin contrast fixes */
+html[data-theme="dark"] .legal-content {
+  color: #c5d7d5;
+}
+html[data-theme="dark"] .legal-content h1,
+html[data-theme="dark"] .legal-content h2,
+html[data-theme="dark"] .legal-content h3 {
+  color: #f0f7f6;
+}
+html[data-theme="dark"] .legal-content p,
+html[data-theme="dark"] .legal-content li {
+  color: #c5d7d5;
+}
+html[data-theme="dark"] .legal-content a {
+  color: #a3e2e2;
+}
+html[data-theme="dark"] .legal-content strong {
+  color: #edf6f5;
+}
+html[data-theme="dark"] .request-item a:not(.admin-whatsapp) {
+  color: #a3e2e2;
+}
+html[data-theme="dark"] .admin-error {
+  color: #ff9b9b;
+}
+html[data-theme="dark"] .admin-success {
+  color: #8de0ad;
+}
