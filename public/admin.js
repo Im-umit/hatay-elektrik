@@ -15,6 +15,13 @@
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   })[char]);
 
+  function formatAddress(item) {
+    return [item.district, item.neighborhood, item.address]
+      .map((part) => String(part || '').trim())
+      .filter((part) => part && part !== 'Adres içinde belirtilmiş')
+      .join(' / ') || 'Adres belirtilmedi';
+  }
+
   function buildWhatsAppUrl(item) {
     const rawPhone = String(item.phone || '').replace(/\D/g, '');
     let whatsappPhone = rawPhone;
@@ -76,8 +83,8 @@
         <p>
           <b>Telefon:</b> <a href="tel:${escapeHtml(item.phone)}">${escapeHtml(item.phone)}</a><br>
           <b>Hizmet:</b> ${escapeHtml(item.service)}<br>
-          <b>Adres:</b> Hatay / ${escapeHtml(item.district)} / ${escapeHtml(item.neighborhood)} / ${escapeHtml(item.address)}<br>
-          <b>Açıklama:</b> ${escapeHtml(item.details)}
+          <b>Adres:</b> Hatay / ${escapeHtml(formatAddress(item))}
+          ${item.details && item.details !== 'Ek açıklama girilmedi.' ? `<br><b>Açıklama:</b> ${escapeHtml(item.details)}` : ''}
         </p>
         ${item.latitude !== null && item.longitude !== null
           ? `<a href="https://www.google.com/maps?q=${encodeURIComponent(`${item.latitude},${item.longitude}`)}" target="_blank" rel="noopener noreferrer">Konumu haritada aç ↗</a>`

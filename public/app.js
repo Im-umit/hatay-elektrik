@@ -98,12 +98,8 @@
       phone: String(details.get('phone') || '').trim(),
       province: 'Hatay',
       service: String(details.get('service') || '').trim(),
-      district: String(details.get('district') || '').trim(),
-      neighborhood: String(details.get('neighborhood') || '').trim(),
       address: String(details.get('address') || '').trim(),
-      description: String(details.get('details') || '').trim(),
-      latitude: String(details.get('latitude') || '').trim(),
-      longitude: String(details.get('longitude') || '').trim()
+      description: String(details.get('details') || '').trim()
     };
 
     if (submitButton) {
@@ -134,12 +130,14 @@
         `Ad Soyad: ${requestSummary.name}`,
         `Telefon: ${requestSummary.phone}`,
         `İl: ${requestSummary.province}`,
-        `İlçe: ${requestSummary.district}`,
-        `Mahalle: ${requestSummary.neighborhood}`,
-        `Açık adres: ${requestSummary.address}`,
         `Hizmet: ${requestSummary.service}`,
-        `Arıza / talep açıklaması: ${requestSummary.description}`
+        `Adres: ${requestSummary.address}`
       ];
+
+      if (requestSummary.description) {
+        messageLines.push(`Ek not: ${requestSummary.description}`);
+      }
+      messageLines.push('Varsa arıza fotoğrafını bu WhatsApp sohbetine ekleyebilirsiniz.');
 
       if (requestSummary.latitude && requestSummary.longitude) {
         const mapUrl = `https://www.google.com/maps?q=${encodeURIComponent(`${requestSummary.latitude},${requestSummary.longitude}`)}`;

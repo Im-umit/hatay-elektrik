@@ -68,15 +68,17 @@ export async function onRequestPost({ request, env }) {
     const name = clean(form.get('name'), 90);
     const phone = clean(form.get('phone'), 24);
     const service = clean(form.get('service'), 60);
-    const district = clean(form.get('district'), 40);
-    const neighborhood = clean(form.get('neighborhood'), 100);
+    const districtInput = clean(form.get('district'), 40);
+    const district = allowedDistricts.includes(districtInput)
+      ? districtInput
+      : 'Adres içinde belirtilmiş';
+    const neighborhood = clean(form.get('neighborhood'), 100) || 'Adres içinde belirtilmiş';
     const address = clean(form.get('address'), 500);
-    const details = clean(form.get('details'), 2000);
+    const details = clean(form.get('details'), 2000) || 'Ek açıklama girilmedi.';
 
     if (
       name.length < 3 || !validPhone(phone) || !allowedServices.includes(service)
-      || !allowedDistricts.includes(district) || neighborhood.length < 2
-      || address.length < 5 || details.length < 5 || form.get('privacyConsent') !== 'on'
+      || address.length < 8 || form.get('privacyConsent') !== 'on'
     ) {
       return json({ error: 'Zorunlu alanları kontrol edin. Telefon numarası ve adres bilgileri eksik veya hatalı olabilir.' }, 400);
     }

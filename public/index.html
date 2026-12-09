@@ -135,49 +135,54 @@
     <section class="request-section section" id="request">
       <div class="container request-layout">
         <div class="request-intro">
-          <span class="section-kicker">ONLINE SERVİS TALEBİ</span>
-          <h2>Talebinizi <span>kolayca oluşturun.</span></h2>
-          <p>Bilgilerinizi ve arıza detaylarını gönderin. Talebiniz güvenli şekilde kaydedilir; ekranda size özel bir talep numarası gösterilir.</p>
-          <div class="request-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg><span>Arıza fotoğraflarını siteye yüklemeniz gerekmez. Talebiniz kaydedilince adres ve talep bilgileriniz hazır mesaj olarak WhatsApp'ta açılır. Fotoğrafı sohbete ekleyip Gönder'e basabilirsiniz. Konum paylaşımı isteğe bağlıdır.</span></div>
-          <div class="privacy-mini"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Bilgileriniz servis talebinizi değerlendirmek için kullanılır. <a href="/kvkk.html">KVKK bilgilendirmesi</a></div>
+          <span class="section-kicker">SERVİS TALEBİ</span>
+          <h2>Size nasıl <span>yardımcı olalım?</span></h2>
+          <p>Bilgilerinizi bırakın, sizinle iletişime geçelim.</p>
         </div>
 
         <form class="request-form" id="service-form" novalidate>
-          <div class="form-heading"><span>01</span><div><h3>İletişim bilgileriniz</h3><p>Sizinle iletişime geçebilmemiz için.</p></div></div>
-          <label>Adınız Soyadınız <em>*</em><input name="name" autocomplete="name" maxlength="90" required placeholder="Adınız ve soyadınız"></label>
-          <label>Telefon Numaranız <em>*</em><input name="phone" autocomplete="tel" inputmode="tel" maxlength="20" required placeholder="05XX XXX XX XX" aria-describedby="phone-help"><small id="phone-help">Size ulaşabileceğimiz telefon numarası.</small></label>
+          <label>
+            Ad soyad
+            <input name="name" autocomplete="name" maxlength="90" required placeholder="Adınız ve soyadınız">
+          </label>
 
-          <div class="form-heading"><span>02</span><div><h3>Servis ve adres bilgisi</h3><p>Talebin nerede ve hangi konuda olduğunu belirtin.</p></div></div>
-          <label class="full-width">Hizmet Türü <em>*</em><select name="service" required><option value="" selected disabled>Hizmet seçin</option><option>Elektrik tesisatı</option><option>Su tesisatı</option><option>Uydu sistemleri</option><option>İnternet ve bağlantı</option><option>Diğer teknik işler</option></select></label>
-          <label>İl <input value="Hatay" readonly aria-readonly="true"></label>
-          <label>İlçe <em>*</em><select name="district" required><option value="" selected disabled>İlçe seçin</option><option>Antakya</option><option>Defne</option><option>Arsuz</option><option>Altınözü</option><option>Belen</option><option>Dörtyol</option><option>Erzin</option><option>Hassa</option><option>İskenderun</option><option>Kırıkhan</option><option>Kumlu</option><option>Payas</option><option>Reyhanlı</option><option>Samandağ</option><option>Yayladağı</option></select></label>
-          <label class="full-width">Mahalle <em>*</em><input name="neighborhood" autocomplete="address-level3" maxlength="100" required placeholder="Mahalle adını yazın"></label>
-          <label class="full-width">Açık Adres <em>*</em><textarea name="address" autocomplete="street-address" rows="2" maxlength="500" required placeholder="Cadde / sokak, bina no, daire no ve tarif... "></textarea></label>
-          <div class="location-tools full-width">
-            <button class="btn btn-location" type="button" id="use-location"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.4 7-13a7 7 0 1 0-14 0c0 6.6 7 13 7 13Z"/><circle cx="12" cy="9" r="2.3"/></svg><span>Konumumu ekle</span></button>
-            <span class="location-status" id="location-status" aria-live="polite">İsteğe bağlı · Konum izni isteyeceğiz</span>
-            <input type="hidden" name="latitude" id="latitude"><input type="hidden" name="longitude" id="longitude">
-            <a class="map-preview-link" id="map-preview-link" href="#" target="_blank" rel="noopener noreferrer" hidden>Haritada görüntüle ↗</a>
-          </div>
+          <label>
+            Telefon
+            <input name="phone" autocomplete="tel" inputmode="tel" maxlength="20" required placeholder="05XX XXX XX XX">
+          </label>
 
-          <div class="form-heading"><span>03</span><div><h3>Arıza detayları</h3><p>Problemi kısaca açıklayın.</p></div></div>
-          <label class="full-width">Arıza / Talep Açıklaması <em>*</em><textarea name="details" rows="4" maxlength="2000" required placeholder="Ne yapılmasını istediğinizi veya yaşadığınız sorunu açıklayın..."></textarea></label>
-          <div class="photo-whatsapp-box full-width" id="photo-whatsapp-panel">
-            <span class="photo-whatsapp-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.7 7.4L3 20l1-4.5A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8 7.7c.3-.5.6-.5 1-.5h.4c.2 0 .4.2.5.5l.7 1.6c.1.3 0 .5-.2.7l-.5.6c-.2.2-.2.4 0 .7a6.8 6.8 0 0 0 2.7 2.5c.3.2.5.1.7-.1l.8-.9c.2-.2.4-.2.7-.1l1.6.7c.3.1.4.4.4.7 0 .4-.2 1-.5 1.3-.5.6-1.2.8-2 .7a9.8 9.8 0 0 1-4.5-2.4 9.6 9.6 0 0 1-2.8-4.1c-.2-.7-.1-1.4.3-2.1Z"/></svg></span>
-            <div class="photo-whatsapp-copy">
-              <strong>Arıza fotoğrafı göndermek ister misiniz?</strong>
-              <p>Fotoğrafı bu siteye yüklemeyin. Servis talebiniz kaydedilince adınız, telefonunuz, adresiniz, arıza açıklamanız ve talep numaranız hazır mesaj olarak WhatsApp'ta açılır. Fotoğrafı aynı sohbete ekleyip Gönder'e basabilirsiniz.</p>
-              <a class="btn btn-whatsapp photo-whatsapp-link" id="photo-whatsapp-link" href="https://wa.me/905550853017" target="_blank" rel="noopener noreferrer" hidden>
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.7 7.4L3 20l1-4.5A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8 7.7c.3-.5.6-.5 1-.5h.4c.2 0 .4.2.5.5l.7 1.6c.1.3 0 .5-.2.7l-.5.6c-.2.2-.2.4 0 .7a6.8 6.8 0 0 0 2.7 2.5c.3.2.5.1.7-.1l.8-.9c.2-.2.4-.2.7-.1l1.6.7c.3.1.4.4.4.7 0 .4-.2 1-.5 1.3-.5.6-1.2.8-2 .7a9.8 9.8 0 0 1-4.5-2.4 9.6 9.6 0 0 1-2.8-4.1c-.2-.7-.1-1.4.3-2.1Z"/></svg>
-                WhatsApp’tan fotoğraf gönder
-              </a>
-            </div>
+          <label class="full-width">
+            Hizmet türü
+            <select name="service" required>
+              <option value="" selected disabled>Hizmet seçin</option>
+              <option>Elektrik tesisatı</option>
+              <option>Su tesisatı</option>
+              <option>Uydu sistemleri</option>
+              <option>İnternet ve bağlantı</option>
+              <option>Diğer teknik işler</option>
+            </select>
+          </label>
+
+          <label class="full-width">
+            Adres
+            <textarea name="address" autocomplete="street-address" rows="2" maxlength="500" minlength="8" required placeholder="İlçe, mahalle, cadde / sokak, bina ve daire no"></textarea>
+          </label>
+
+          <label class="consent full-width">
+            <input type="checkbox" name="privacyConsent" required>
+            <span><a href="/kvkk.html" target="_blank" rel="noopener">KVKK Aydınlatma Metni</a>'ni okudum.</span>
+          </label>
+
+          <div class="honeypot" aria-hidden="true">
+            <label>Bu alanı boş bırakın<input name="website" tabindex="-1" autocomplete="off"></label>
           </div>
-          <label class="consent full-width"><input type="checkbox" name="privacyConsent" required><span><a href="/kvkk.html" target="_blank" rel="noopener">KVKK bilgilendirmesini</a> okudum. Talebimin yanıtlanması amacıyla bilgilerimin işlenmesine ilişkin bilgilendirildim. <em>*</em></span></label>
-          <div class="honeypot" aria-hidden="true"><label>Bu alanı boş bırakın<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <input type="hidden" name="formStartedAt" id="form-started-at">
-          <button class="btn btn-yellow form-submit full-width" type="submit"><span>Servis talebini gönder</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-          <p class="form-help full-width" id="form-help" aria-live="polite">Talebiniz kaydedilince WhatsApp açılır. Hazır mesajı kontrol edin, fotoğrafı ekleyin ve Gönder'e basın.</p>
+
+          <button class="btn btn-yellow form-submit full-width" type="submit">
+            <span>Servis talebi gönder</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+          <p class="form-help full-width" id="form-help" aria-live="polite">Talebiniz kaydedilince WhatsApp açılır. Mesajı kontrol edip gönderebilirsiniz.</p>
           <div class="form-result full-width" id="form-result" role="status" aria-live="polite" hidden></div>
         </form>
       </div>
